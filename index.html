@@ -52,20 +52,17 @@
   }
 </style>
 </head>
-<body>
+<body class="warm">
 <div class="mbar">
-  <div class="seg" data-group="ver"><button type="button" data-v="fresh">清爽</button><button type="button" data-v="warm">热闹</button></div>
   <div class="seg" data-group="who"><button type="button" data-v="new">新用户</button><button type="button" data-v="old">老用户</button></div>
   <a class="doc-m" href="用户画像与体验地图.html" target="_blank" rel="noopener">画像</a>
   <button type="button" class="restart">从头演示</button>
 </div>
 <div class="stage">
   <aside class="panel">
-    <h2>版本</h2>
-    <div class="seg" data-group="ver"><button type="button" data-v="fresh">清爽版</button><button type="button" data-v="warm">热闹版</button></div>
     <h2>演示身份</h2>
     <div class="seg" data-group="who"><button type="button" data-v="new">新用户</button><button type="button" data-v="old">老用户</button></div>
-    <p class="note">切换版本停在当前页；切换身份回到广场。</p>
+    <p class="note">切换身份回到广场。</p>
     <h2>预览状态</h2>
     <select aria-label="预览状态"></select>
     <button type="button" class="ghost restart">从头演示</button>
@@ -75,7 +72,7 @@
   <div class="device"><iframe title="强社交演示" allow="clipboard-write"></iframe></div>
 </div>
 <script>
-const FILES = { fresh:'强社交-四页-清爽版.html', warm:'强社交-四页-热闹版.html' };
+const FILES = { warm:'强社交-四页-热闹版.html' };  // 2026-12-10 产品负责人定只保留热闹版
 const STATES = {
   old: [['','默认'],['quiet','广场：暂无动态事件'],['no-greetings','聊天：暂无招呼'],['ended','聊天：群局已结束']],
   new: [['','默认'],['no-games','聊天：暂无公开局']]
@@ -83,7 +80,7 @@ const STATES = {
 const TAB_SCREEN = { old:{home:'plaza',chat:'chat',contacts:'contacts',mine:'mine'}, new:{home:'new-plaza',chat:'new-chat'} };
 const q = new URLSearchParams(location.search);
 const st = {
-  ver: q.get('v') === 'warm' ? 'warm' : (q.get('v') === 'fresh' ? 'fresh' : (localStorage.getItem('plaza.ver') || 'fresh')),
+  ver: 'warm',
   who: q.get('u') === 'new' ? 'new' : (q.get('u') === 'old' ? 'old' : (localStorage.getItem('plaza.who') || 'old')),
   state: ''
 };
@@ -113,8 +110,8 @@ function sync() {
   select.innerHTML = '';
   STATES[st.who].forEach(([v, label]) => select.add(new Option(label, v)));
   select.value = st.state;
-  localStorage.setItem('plaza.ver', st.ver); localStorage.setItem('plaza.who', st.who);
-  const u = new URL(location.href); u.searchParams.set('v', st.ver); u.searchParams.set('u', st.who); history.replaceState(null, '', u);
+  localStorage.setItem('plaza.who', st.who);
+  const u = new URL(location.href); u.searchParams.delete('v'); u.searchParams.set('u', st.who); history.replaceState(null, '', u);
 }
 document.querySelectorAll('.seg').forEach(g => g.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;

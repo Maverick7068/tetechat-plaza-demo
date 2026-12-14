@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>强社交演示</title>
+<title>tetechat · 强社交演示</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="强社交演示">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -12,127 +12,142 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 <style>
-  :root { --bg:#E9ECF1; --card:#FFFFFF; --text:#141414; --sub:#7A7F87; --line:#E3E6EB; --on:#18D8C6; --on-ink:#FFFFFF; }
-  body.warm { --on:#F4CB62; --on-ink:#3A2A00; }
-  * { box-sizing:border-box; }
-  html,body { margin:0; height:100%; }
-  body { background:var(--bg); color:var(--text); font:14px/1.5 -apple-system,"PingFang SC","Hiragino Sans",sans-serif; }
-  button,select { font:inherit; color:inherit; }
-  .seg { display:flex; gap:6px; flex-direction:column; }
-  .seg button { height:40px; border-radius:999px; border:1px solid var(--line); background:var(--card); cursor:pointer; }
-  .seg button[aria-pressed=true] { background:var(--on); color:var(--on-ink); border-color:var(--on); font-weight:600; }
-  .ghost { height:40px; border-radius:999px; border:1px solid var(--line); background:var(--card); cursor:pointer; }
-  select { height:36px; border-radius:10px; border:1px solid var(--line); background:var(--card); padding:0 8px; width:100%; }
-
-  /* 桌面：左侧面板 + 居中手机 */
-  .stage { min-height:100%; display:flex; align-items:center; justify-content:center; gap:32px; padding:20px; }
-  .panel { width:164px; background:var(--card); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px; box-shadow:0 4px 20px rgba(20,30,50,.06); }
-  .panel h2 { margin:6px 0 0; font-size:13px; font-weight:600; }
-  .panel h2:first-child { margin-top:0; }
-  .panel .note { margin:0; font-size:12px; color:var(--sub); }
-  .panel .stamp { margin:0; font-size:12px; color:var(--sub); text-align:center; }
-  .device { width:390px; height:844px; flex:none; border-radius:44px; overflow:hidden; background:#FFF; border:1px solid #D9DDE3; box-shadow:0 18px 50px rgba(20,30,50,.14); transform-origin:center center; }
-  .device iframe { width:100%; height:100%; border:0; display:block; background:#FFF; }
-  .ghost.doc { display:flex; align-items:center; justify-content:center; height:auto; min-height:40px; padding:6px 10px; text-align:center; font-size:13px; line-height:1.3; text-decoration:none; color:inherit; }
-  .mbar { display:none; }
-
-  /* 手机：顶部一条控制栏 + 全屏画面 */
-  @media (max-width:700px) {
-    body { background:#FFF; }
-    .stage { display:block; padding:0; height:100%; }
-    .panel { display:none; }
-    .mbar { display:flex; align-items:center; gap:8px; height:48px; padding:0 10px; padding-top:env(safe-area-inset-top); box-sizing:content-box; border-bottom:1px solid var(--line); background:#FFF; }
-    .mbar .seg { flex-direction:row; gap:0; background:#F2F3F5; border-radius:999px; padding:3px; }
-    .mbar .seg button { height:30px; padding:0 10px; border:0; background:transparent; font-size:13px; }
-    .mbar .seg button[aria-pressed=true] { background:var(--on); }
-    .mbar .doc-m { margin-left:auto; font-size:13px; color:var(--sub); text-decoration:none; padding:0 4px; }
-    .mbar .restart { border:0; background:none; color:#0FB3A4; font-weight:600; font-size:13px; padding:0 4px; cursor:pointer; }
-    body.warm .mbar .restart { color:#B9890D; }
-    .device { width:100%; height:calc(100% - 49px - env(safe-area-inset-top)); border:0; border-radius:0; box-shadow:none; transform:none !important; }
-  }
+*{box-sizing:border-box}
+:root{--ink:#272622;--muted:#706f6b;--line:#eae8e2;--yellow:#f4cb62;--pale:#fff6dc;--paper:#fff;--h:844px;--w:390px}
+body{margin:0;background:#f5f4ef;color:var(--ink);font:14px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif}
+button,select,a{font:inherit;color:inherit;cursor:pointer}
+button{background:transparent;padding:0;border:0}
+a{text-decoration:none}
+button:active,a:active{opacity:.75}
+:focus-visible{outline:2px solid #a06900;outline-offset:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.stage{min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:clamp(32px,5vw,84px);padding:20px}
+.panel{width:246px;padding:20px;background:white;border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 36px #44370b09}
+.brand,.row,.restart,.doc,.logo,.mbar,.seg,.label{display:flex;align-items:center}
+.brand{font:700 25px/1.2 "Avenir Next",system-ui,sans-serif;letter-spacing:-1px;gap:8px;margin-bottom:24px}
+.brand svg{height:34px;width:34px;stroke:none}
+h2,.label{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--muted);justify-content:space-between}
+.seg{gap:6px}
+.seg button,.restart{border:1px solid var(--line);border-radius:12px;min-height:44px;font-weight:600;flex:1}
+.panel [data-group=plan]{display:grid;gap:8px}
+.panel [data-group=plan] button{display:flex;align-items:center;padding:0 12px;gap:10px;min-height:50px;text-align:left}
+.panel [data-group=plan] span{font-size:12px;font-weight:500;opacity:.8}
+.panel [data-group=plan] button:after{content:"";width:12px;height:12px;border-radius:50%;border:1px solid #d8d6cf;margin-left:auto}
+.seg [aria-pressed=true]{background:var(--pale);border-color:var(--yellow);color:#402c00}
+.panel [data-group=plan] button[aria-pressed=true]:after{background:var(--ink);box-shadow:inset 0 0 0 3px var(--yellow);border-color:var(--yellow)}
+.controls{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.who-box{margin-bottom:16px}
+body.plan .who-box{display:none}
+select{width:100%;border:1px solid var(--line);border-radius:10px;height:42px;background:white;padding:0 8px}
+.restart{background:var(--yellow);color:#392800;justify-content:center;gap:7px;border:none;width:100%;margin:12px 0 14px;box-shadow:0 2px #daa737}
+.restart svg,.doc svg{height:16px;width:16px}
+.doc{font-size:13px;justify-content:center;gap:6px;min-height:36px}
+.note,.stamp{color:var(--muted);font-size:12px;margin:12px 0 0;text-align:center}
+.stamp{margin-top:2px;font-variant-numeric:tabular-nums}
+.device{flex:none;width:var(--w);height:var(--h);border-radius:41px;overflow:hidden;background:#fff;box-shadow:0 0 0 6px #242321,0 0 0 8px #aeada7,0 22px 50px #312c2330}
+.device iframe{display:block;border:0;width:100%;height:100%}
+.mbar,.dismiss,.veil{display:none}
+@media(max-width:700px){
+ body{background:#fff}
+ .stage{padding:0;display:block;min-height:0}
+ .device{width:100%;height:calc(100dvh - 50px - env(safe-area-inset-top));box-shadow:none;border-radius:0;transform:none!important;margin:0!important}
+ .mbar{display:flex;padding:env(safe-area-inset-top) 10px 0;height:calc(50px + env(safe-area-inset-top));border-bottom:1px solid var(--line);gap:6px;justify-content:space-between;font-size:13px}
+ .mbar .seg{background:#f5f4ef;border-radius:12px;gap:0;padding:3px}
+ .mbar .seg button{border:none;min-height:32px;min-width:56px;white-space:nowrap;padding:0 6px;border-radius:9px}
+ .mbar [aria-pressed=true]{background:var(--yellow)}
+ .mbar .restart{box-shadow:none;background:none;flex:none;width:44px;height:44px;margin:0 0 0 auto}
+ .mbar .restart svg{width:20px;height:20px}
+ .mbar .more{min-width:44px;min-height:44px}
+ .panel,.panel .brand,.panel>h2,.panel>[data-group=plan]{display:none}
+ .opened .panel{display:block;position:fixed;inset:auto 0 0;z-index:4;width:100%;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+ .opened .veil{display:block;position:fixed;inset:0;background:#211a144f;z-index:3}
+ .controls{border:0;padding:0;margin-top:12px}
+ .dismiss{display:block;margin-left:auto;font-weight:600}
+}
 </style>
-</head>
-<body class="warm">
+</head><body>
+<svg style="display:none"><defs>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+</defs></svg>
 <div class="mbar">
-  <div class="seg" data-group="who"><button type="button" data-v="new">新用户</button><button type="button" data-v="old">老用户</button></div>
-  <a class="doc-m" href="用户画像与体验地图.html" target="_blank" rel="noopener">画像</a>
-  <button type="button" class="restart">从头演示</button>
+ <div class="seg" data-group="plan"><button data-v="a">方案 A</button><button data-v="b">方案 B</button><button data-v="old">原版</button></div>
+ <button class="restart" aria-label="从头演示"><svg><use href="#reset"/></svg></button>
+ <button class="more" aria-expanded="false" aria-controls="controls">设置</button>
 </div>
 <div class="stage">
-  <aside class="panel">
-    <h2>演示身份</h2>
-    <div class="seg" data-group="who"><button type="button" data-v="new">新用户</button><button type="button" data-v="old">老用户</button></div>
-    <p class="note">切换身份回到广场。</p>
-    <h2>预览状态</h2>
-    <select aria-label="预览状态"></select>
-    <button type="button" class="ghost restart">从头演示</button>
-    <a class="ghost doc" href="用户画像与体验地图.html" target="_blank" rel="noopener">用户画像与体验地图 ↗</a>
-    <p class="stamp">版本 12-09 22:39</p>
-  </aside>
-  <div class="device"><iframe title="强社交演示" allow="clipboard-write"></iframe></div>
+ <button class="veil" aria-label="关闭设置"></button>
+ <aside class="panel" id="controls" aria-label="演示控制台">
+  <button class="dismiss">完成</button>
+  <div class="brand"><svg viewBox="0 0 36 36"><rect fill="#f4cb62" width="36" height="36" rx="11"/><path fill="#35260c" d="M8 10h20v12q0 4-4 4h-8l-5 4v-4q-4 0-4-4V11Z"/><path stroke="white" stroke-width="2.8" d="M14 16v4m7-4v4"/></svg>tetechat</div>
+  <h2>演示方案</h2>
+  <div class="seg" data-group="plan">
+   <button data-v="a"><span>方案 A</span>三档开局</button>
+   <button data-v="b"><span>方案 B</span>限时小桌</button>
+   <button data-v="old">原广场版</button>
+  </div>
+  <div class="controls">
+   <div class="who-box"><h2>演示身份</h2><div class="seg" data-group="who"><button data-v="new">新用户</button><button data-v="old">老用户</button></div></div>
+   <label class="label" for="state">跳到指定页面</label><select id="state" aria-label="预览状态"></select>
+   <button class="restart"><svg><use href="#reset"/></svg>从头演示</button>
+   <a class="doc" href="用户画像与体验地图.html" target="_blank" rel="noopener">用户画像与体验地图 <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+   <p class="note" aria-live="polite">演示中的时长和匹配结果为示例</p><p class="stamp">版本 12-14 22:59</p>
+  </div>
+ </aside>
+ <div class="device"><iframe title="强社交演示" allow="clipboard-write"></iframe></div>
 </div>
 <script>
-const FILES = { warm:'强社交-四页-热闹版.html' };  // 2026-12-10 产品负责人定只保留热闹版
-const STATES = {
-  old: [['','默认'],['quiet','广场：暂无动态事件'],['no-greetings','聊天：暂无招呼'],['ended','聊天：群局已结束']],
-  new: [['','默认'],['no-games','聊天：暂无公开局']]
+const states={
+ a:[['','相遇 · 三档开局'],['intent','聊两句 · 选话题'],['match','匹配成功'],['chatRoom','聊两句'],['taskRoom','周末搭子'],['room','默契挑战'],['talk','局内 · 对话中'],['lunch','局内 · 选午餐'],['reveal','局内 · 双方揭晓'],['blind','局末盲选'],['mutual','双向 · 再碰一局'],['one','单向 · 安静结束'],['met','曾遇见过'],['again','再碰一局'],['unlock','关系升级']],
+ b:[['','相遇 · 同桌三天'],['d1','第 1 天 · 谁是卧底'],['d2','第 2 天 · 画画接力'],['sketch','第 2 天 · 手绘接力'],['d3','第 3 天 · 桌内暗号'],['clue','局内 · 交线索'],['guessed','局内 · 猜中画作'],['solved','局内 · 对上暗号'],['pick','散桌互选'],['result','互选结果'],['renew','续桌']],
+ old:[['','广场 · 推荐'],['quiet','广场 · 暂无动态事件'],['no-greetings','聊天 · 暂无招呼'],['ended','聊天 · 群局已结束']],
+ new:[['','广场 · 推荐'],['no-games','聊天 · 暂无公开局']]
 };
-const TAB_SCREEN = { old:{home:'plaza',chat:'chat',contacts:'contacts',mine:'mine'}, new:{home:'new-plaza',chat:'new-chat'} };
-const q = new URLSearchParams(location.search);
-const st = {
-  ver: 'warm',
-  who: q.get('u') === 'new' ? 'new' : (q.get('u') === 'old' ? 'old' : (localStorage.getItem('plaza.who') || 'old')),
-  state: ''
-};
-const frame = document.querySelector('iframe');
-const select = document.querySelector('.panel select');
-let pendingTab = null;
-
-function currentTab() {
-  try { return frame.contentDocument.querySelector('.nav .active')?.dataset.v || 'home'; } catch (e) { return 'home'; }
+const frame=document.querySelector('iframe'), select=document.querySelector('select'), more=document.querySelector('.more');
+const url=new URL(location.href), q=url.searchParams;
+let who=q.get('u');
+if(!['old','new'].includes(who)){try{who=localStorage.getItem('plaza.who')}catch{} if(who!=='new')who='old'}
+let plan=['a','b','old'].includes(q.get('p'))?q.get('p'):['old','new'].includes(q.get('u'))?'old':'a';
+let step=q.get('step')||'';
+function load(){
+ const legacy=plan==='old', list=states[legacy?who:plan];
+ if(!list.some(([id])=>id===step))step='';
+ document.body.classList.toggle('plan',!legacy);
+ document.querySelectorAll('[data-group] button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.v===(el.parentElement.dataset.group==='plan'?plan:who))));
+ select.replaceChildren(...list.map(([v,label])=>new Option(label,v)));
+ select.value=step;
+ document.querySelector('.note').textContent=legacy?'切换身份将回到广场':plan==='a'&&step==='met'?'演示提示 · 点亮小岛可体验重连':plan==='b'&&step==='pick'?'演示提示 · 阿岚和南南选了你':'时长、匹配和其他用户行为为模拟';
+ const chatting=legacy&&step&&step!=='quiet';
+ const query=new URLSearchParams({screen:(legacy&&who==='new'?'new-':'')+(chatting?'chat':'plaza')});
+ if(!legacy)query.set('plan',plan);
+ if(step)query.set(legacy?'state':'step',step);
+ q.delete('v');q.set('p',plan);q.set('u',who);
+ if(step)q.set('step',step);else q.delete('step');
+ try{localStorage.setItem('plaza.who',who);history.replaceState(null,'',url)}catch{}
+ // Reset the embedded document even if the same entry point is selected again.
+ frame.src='强社交-四页-热闹版.html?'+query;
 }
-function load(tab = 'home') {
-  const map = TAB_SCREEN[st.who];
-  const screen = map[tab] || map.home;
-  pendingTab = map[tab] ? null : tab;           // 新用户没有单独的联系人、我的入口：先开广场，再替他点底栏
-  const p = new URLSearchParams({ screen });
-  if (st.state) p.set('state', st.state);
-  frame.src = FILES[st.ver] + '?' + p;
+function settings(open){
+ document.body.classList.toggle('opened',open);
+ more.setAttribute('aria-expanded',String(open));
+ frame.inert=open;
+ if(open)document.querySelector('.dismiss').focus();
+ else if(more.offsetWidth)more.focus();
 }
-frame.addEventListener('load', () => {
-  if (!pendingTab) return;
-  const t = pendingTab; pendingTab = null;
-  setTimeout(() => { try { frame.contentDocument.querySelector('.nav [data-v="' + t + '"]')?.click(); } catch (e) {} }, 300);
+document.querySelectorAll('[data-group]').forEach(group=>group.onclick=e=>{
+ const item=e.target.closest('button');if(!item)return;
+ if(group.dataset.group==='plan')plan=item.dataset.v;else who=item.dataset.v;
+ step='';load();settings(false);
 });
-function sync() {
-  document.body.classList.toggle('warm', st.ver === 'warm');
-  document.querySelectorAll('.seg').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === st[g.dataset.group]))));
-  select.innerHTML = '';
-  STATES[st.who].forEach(([v, label]) => select.add(new Option(label, v)));
-  select.value = st.state;
-  localStorage.setItem('plaza.who', st.who);
-  const u = new URL(location.href); u.searchParams.delete('v'); u.searchParams.set('u', st.who); history.replaceState(null, '', u);
+select.onchange=()=>{step=select.value;load();settings(false)};
+document.querySelectorAll('.restart').forEach(b=>b.onclick=()=>{step='';load();settings(false)});
+more.onclick=()=>settings(true);
+document.querySelectorAll('.dismiss,.veil').forEach(b=>b.onclick=()=>settings(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')settings(false)});
+function fit(){
+ const d=frame.parentElement,s=innerWidth<=700?1:Math.min(1,(innerHeight-56)/844,(innerWidth-328)/390);
+ d.style.transform='scale('+s+')';d.style.margin=((s-1)*422)+'px '+((s-1)*195)+'px';
+ if(innerWidth>700&&document.body.classList.contains('opened'))settings(false);
 }
-document.querySelectorAll('.seg').forEach(g => g.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const key = g.dataset.group, v = b.dataset.v;
-  if (st[key] === v) return;
-  const tab = currentTab();
-  st[key] = v;
-  if (key === 'who') { st.state = ''; sync(); load('home'); }
-  else { sync(); load(tab); }
-}));
-select.addEventListener('change', () => { st.state = select.value; load(currentTab()); });
-document.querySelectorAll('.restart').forEach(b => b.addEventListener('click', () => { st.state = ''; sync(); load('home'); }));
-function fit() {
-  const d = document.querySelector('.device');
-  if (innerWidth <= 700) { d.style.transform = ''; return; }
-  const s = Math.min(1, (innerHeight - 40) / 844);
-  d.style.transform = s < 1 ? 'scale(' + s + ')' : '';
-  d.style.margin = s < 1 ? (-(844 * (1 - s)) / 2) + 'px ' + (-(390 * (1 - s)) / 2) + 'px' : '';
-}
-addEventListener('resize', fit);
-sync(); fit(); load('home');
+addEventListener('resize',fit);fit();load();
 </script>
-</body>
-</html>
+</body></html>

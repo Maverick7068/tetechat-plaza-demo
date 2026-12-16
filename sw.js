@@ -1,5 +1,5 @@
 // 离线缓存：联网时取最新并存一份，断网时用存下的
-const CACHE = 'plaza-demo-9b6253998d';
+const CACHE = 'plaza-demo-52b4f11e34';
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-512.png", "%E5%BC%BA%E7%A4%BE%E4%BA%A4-%E5%9B%9B%E9%A1%B5-%E7%83%AD%E9%97%B9%E7%89%88.html", "%E7%94%A8%E6%88%B7%E7%94%BB%E5%83%8F%E4%B8%8E%E4%BD%93%E9%AA%8C%E5%9C%B0%E5%9B%BE.html"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

@@ -4981,7 +4981,7 @@ function createPlayFirst(start){
  function remainingShots(){return Math.max(0,Math.ceil((shotEnds-Date.now())/1000))}
  function goWatch(type){open('watch');watching=type;cheered=false}
  function head(){
-  const switcher=choices([['rec','推荐'],['game','游戏'],['follow','关注']],screen,'c-tab','sq-tabs pc-tabs');
+  const switcher=choices([['follow','关注'],['rec','推荐'],['game','游戏']],screen,'c-tab','sq-tabs pc-tabs');
   return '<header class="sq-toolbar"><h1 class="visuallyhidden">广场</h1>'+switcher+(screen==='game'?jump('all',icon('pcAllGames'),'sq-game gh-grid','全部玩法'):'')+'</header>';
  }
  function challenge(id){
